@@ -1,5 +1,5 @@
 import hmac
-import random
+import secrets
 import wrapt
 import os
 
@@ -62,4 +62,4 @@ class Driver:
 
     @staticmethod
     def random_string(length=24):
-        return ''.join(random.choice(Driver.SALT_LETTERS) for _ in range(length))
+        return ''.join(secrets.choice(Driver.SALT_LETTERS) for _ in range(length))
