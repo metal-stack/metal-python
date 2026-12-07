@@ -531,7 +531,7 @@ class ApiClient(object):
         if content_disposition:
             filename = re.search(r'filename=[\'"]?([^\'"\s]+)[\'"]?',
                                  content_disposition).group(1)
-            path = os.path.join(os.path.dirname(path), filename)
+            path = os.path.join(os.path.dirname(path), os.path.basename(filename))
 
         with open(path, "wb") as f:
             f.write(response.data)
